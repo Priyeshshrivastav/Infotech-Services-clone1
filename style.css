@@ -1,0 +1,99 @@
+/* styles.css
+   Complete responsive clone (desktop -> mobile)
+   Tweak variables below for pixel tuning.
+*/
+
+:root{
+  --max-width: 1180px;
+  --gap: 24px;
+  --bg: #fff3f6; /* subtle pinkish background like the design */
+  --accent: #ff3b6b; /* main accent */
+  --accent-2: #0b69ff;
+  --muted: #6b6b6b;
+  --card-bg: #ffffff;
+  --radius: 12px;
+  --font: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:var(--font);background:var(--bg);color:#111}
+.container{max-width:var(--max-width);margin:0 auto;padding:32px 20px}
+
+/* HEADER */
+.header{background:transparent;position:sticky;top:0;z-index:50}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo strong{font-size:20px;letter-spacing:0.3px;color:#111}
+.nav{display:flex;gap:18px;align-items:center}
+.nav a{color:#333;text-decoration:none;font-weight:500;font-size:14px;padding:8px 10px;border-radius:8px}
+.header-cta .btn{padding:10px 14px;border-radius:10px}
+
+/* BUTTONS */
+.btn{display:inline-block;text-decoration:none;border:0;background:transparent;cursor:pointer;font-weight:600}
+.btn-primary{background:var(--accent);color:white;padding:12px 18px;border-radius:12px}
+.btn-ghost{border:1px solid rgba(0,0,0,0.08);background:white;padding:10px 14px;border-radius:12px}
+
+/* HERO */
+.hero{display:flex;gap:30px;align-items:center;padding:40px;border-radius:18px;background:linear-gradient(180deg,#fff 0%, #fff1f4 100%);box-shadow:0 8px 30px rgba(15,10,20,0.04)}
+.hero-left{flex:1;min-width:320px}
+.hero-right{flex:0 0 420px;display:flex;justify-content:center;align-items:center}
+.hero h1{font-size:36px;line-height:1.05;margin:0 0 12px 0;font-weight:800}
+.hero h1 .accent{color:var(--accent);display:inline-block}
+.lead{color:var(--muted);font-size:16px;margin:0 0 18px}
+.hero-actions{display:flex;gap:12px;margin-bottom:18px}
+.stats{display:flex;gap:16px;align-items:center;margin-top:8px}
+.stat{background:#fff;padding:10px 12px;border-radius:10px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 6px 18px rgba(15,10,20,0.03)}
+.stat-value{font-weight:800;font-size:18px;color:#0b69ff}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat.mini{display:flex;align-items:center;gap:8px;padding:8px}
+.stat.mini img{width:22px;height:22px}
+
+/* phone mock */
+.phone-mock{width:340px;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(11,105,255,0.08)}
+.phone-mock img{display:block;width:100%;height:auto;object-fit:cover}
+
+/* FEATURES */
+.features{margin-top:36px;padding:28px;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(11,105,255,0.03)}
+.section-title{font-size:22px;margin:0 0 6px}
+.section-sub{color:var(--muted);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--card-bg);padding:18px;border-radius:12px;box-shadow:0 8px 26px rgba(10,10,10,0.03);text-align:left}
+.card h3{margin:10px 0 8px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .card-ill{width:56px;height:56px;object-fit:contain}
+
+/* EXAMPLES + RIGHT RAIL */
+.examples{display:flex;gap:24px;margin-top:28px;align-items:flex-start}
+.examples-left{flex:1;background:transparent}
+.examples-right{width:320px}
+.template-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.tpl{background:#fff;padding:8px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(10,10,10,0.03)}
+.tpl img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+.tpl-caption{font-weight:600;font-size:13px;color:#222}
+
+/* small card */
+.card.small{padding:16px;margin-bottom:14px}
+.card.small h4{margin:0 0 8px}
+.card.small ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+
+/* FOOTER */
+.footer{margin-top:40px;padding:28px 0;background:transparent}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+
+/* RESPONSIVE */
+@media (max-width:980px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .hero-right{flex:0 0 320px}
+  .examples{flex-direction:column}
+  .examples-right{width:100%}
+}
+
+@media (max-width:640px){
+  .header-inner{gap:8px}
+  .nav{display:none}
+  .hero{flex-direction:column;align-items:flex-start;padding:20px}
+  .hero h1{font-size:26px}
+  .phone-mock{width:100%}
+  .cards{grid-template-columns:1fr}
+  .template-grid{grid-template-columns:1fr}
+  .container{padding:18px}
+}
